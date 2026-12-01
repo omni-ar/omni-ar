@@ -2,27 +2,27 @@
   "projects": [
     {
       "repo": "AACBridge",
-      "description": "On-device LLM inference for AAC, predictive KV-cache priming",
-      "result": "4.24x latency reduction (19.4s to 4.6s), p<0.05",
-      "stack": ["C++", "llama.cpp", "JNI", "ONNX"]
+      "description": "KV-cache priming for on-device LLM inference",
+      "result": "4.24x vs ~500-token RAG prefill, n=30, p<0.05",
+      "stack": ["Kotlin", "C++/JNI", "llama.cpp", "ONNX"]
     },
     {
-      "repo": "adaptive-dump-intelligence",
-      "description": "Deadlock-free multi-agent mining dispatch, BFS/DFS/A* safety layer",
-      "result": "Top 5/1500+ teams, Caterpillar Tech Challenge 2026",
-      "stack": ["Python", "FastAPI", "NumPy"]
+      "repo": "Alaka",
+      "description": "TLA+-checked spend kernel for AI agents",
+      "result": "50-thread storm: 0 overspend (naive: up to 5x)",
+      "stack": ["Java 21", "PostgreSQL 16", "TLA+", "Stripe"]
     },
     {
       "repo": "predictive-aircraft-maintenance",
-      "description": "RUL estimation on NASA C-MAPSS, GroupKFold to prevent leakage",
+      "description": "RUL on NASA C-MAPSS FD001, engine-level GroupKFold",
       "result": "RMSE 15.18 +/- 1.25 cycles, near-failure MAE 4.57",
-      "stack": ["Python", "XGBoost", "SHAP"]
+      "stack": ["Python", "scikit-learn", "SHAP"]
     },
     {
-      "repo": "tpo-ops",
-      "description": "Placement operations platform, state machine + audit trail",
-      "result": "16 REST endpoints, 6-stage pipeline, Docker + CI",
-      "stack": ["TypeScript", "Express.js", "PostgreSQL"]
+      "repo": "adaptive-dump-intelligence",
+      "description": "Deadlock-free multi-truck dispatch, BFS/DFS safety layer",
+      "result": "Top 5/1500+ teams, Caterpillar Tech Challenge 2026",
+      "stack": ["Python", "FastAPI", "Next.js"]
     }
   ]
 }
