@@ -20,17 +20,14 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
-      - name: Regenerate self-rated radar
-        run: python scripts/radar.py --data assets/skills.json -o assets/radar
-
-      - name: Regenerate language radar (live from GitHub)
+      - name: Regenerate language footprint (live from GitHub)
         run: |
           python scripts/radar.py --github omni-ar -o assets/radar-langs \
-            --limit 6 --curve 0.4 --exclude "html,css,shell,dockerfile"
+            --limit 6 --curve 0.4 --exclude "html,css,shell,dockerfile,tex,jupyter notebook"
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
 
-      - name: Regenerate project cards (live stars/language)
+      - name: Regenerate project cards (live language)
         run: python scripts/cards.py --user omni-ar --projects assets/projects.json --out assets
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
