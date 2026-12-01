@@ -154,7 +154,7 @@ def main():
         labels = [k for k, _ in ranked]
         raw_bytes = [v for _, v in ranked]
         fracs = curve_values(raw_bytes, args.curve)
-        title = "BENCHMARK: VERIFIED FROM COMMITS"
+        title = "LANGUAGE FOOTPRINT: PUBLIC REPO BYTES"
         # show as KB for readability
         raw = [f"{v/1024:.0f}KB" for v in raw_bytes]
         unit = ""
