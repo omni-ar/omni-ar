@@ -55,12 +55,7 @@ def card_svg(project, theme="dark"):
     stars = project.get("stars")
     language = project.get("language")
 
-    meta_bits = []
-    if language:
-        meta_bits.append(xml_escape(language))
-    if stars is not None:
-        meta_bits.append(f"\u2605 {stars}")
-    meta = "   ".join(meta_bits)
+    meta = ""
 
     parts = [
         f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">',
