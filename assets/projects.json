@@ -4,25 +4,66 @@
       "repo": "AACBridge",
       "description": "KV-cache priming for on-device LLM inference",
       "result": "4.24x vs ~500-token RAG prefill, n=30, p<0.05",
-      "stack": ["Kotlin", "C++/JNI", "llama.cpp", "ONNX"]
+      "stack": [
+        "Kotlin",
+        "C++/JNI",
+        "llama.cpp",
+        "ONNX"
+      ]
     },
     {
       "repo": "Alaka",
       "description": "TLA+-checked spend kernel for AI agents",
       "result": "50-thread storm: 0 overspend (naive: up to 5x)",
-      "stack": ["Java 21", "PostgreSQL 16", "TLA+", "Stripe"]
+      "stack": [
+        "Java 21",
+        "PostgreSQL 16",
+        "TLA+",
+        "Stripe"
+      ]
     },
     {
-      "repo": "predictive-aircraft-maintenance",
-      "description": "RUL on NASA C-MAPSS FD001, engine-level GroupKFold",
-      "result": "RMSE 15.18 +/- 1.25 cycles, near-failure MAE 4.57",
-      "stack": ["Python", "scikit-learn", "SHAP"]
+      "repo": "consent",
+      "description": "DPDP privacy infra inside the customer's own AWS",
+      "result": "171 tests; 25 concurrent writers, one unbroken chain",
+      "stack": [
+        "TypeScript",
+        "AWS CDK",
+        "Step Functions",
+        "DynamoDB"
+      ]
+    },
+    {
+      "repo": "understanding-workflow-lab",
+      "description": "An agent that drafts changes but cannot approve",
+      "result": "46 scenarios, 0 harmful actions; 19/21 vs 19/21",
+      "stack": [
+        "Python",
+        "MCP",
+        "Strands Agents",
+        "SQLite"
+      ]
+    },
+    {
+      "repo": "nikasha",
+      "description": "One C test source, every pre-silicon platform",
+      "result": "19/19 planted bugs caught, 100% functional coverage",
+      "stack": [
+        "C",
+        "Verilator",
+        "RISC-V",
+        "cocotb"
+      ]
     },
     {
       "repo": "adaptive-dump-intelligence",
       "description": "Deadlock-free multi-truck dispatch, BFS/DFS safety layer",
       "result": "Top 5/1500+ teams, Caterpillar Tech Challenge 2026",
-      "stack": ["Python", "FastAPI", "Next.js"]
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Next.js"
+      ]
     }
   ]
 }
