@@ -1,7 +1,6 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/masthead-dark.svg">
-  <img src="assets/masthead-light.svg" width="560" alt="Arjit Tripathi">
-</picture>
+<h1>Arjit Tripathi</h1>
+
+<img src="assets/typing.svg" width="600" alt="Full Stack & ML Engineer · Backend & Systems Engineer · Reliability, Concurrency, Verification · Applied ML Systems">
 
 <img align="right" src="assets/portrait.svg" width="210" alt="Portrait of Arjit Tripathi, drawn in dots">
 
@@ -19,12 +18,9 @@ I'm Arjit. Still replacing parts. Still learning what survives.
 
 <br clear="right">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ship-dark.svg">
-  <img src="assets/ship-light.svg" width="100%" alt="The Ship of Theseus drawn from my repositories: every plank is a repo, bright planks were replaced in the last 30 days">
-</picture>
+<img src="assets/ship.svg" width="100%" alt="The Ship of Theseus built from my tech stack: every plank is a technology, bright planks were used in the last 30 days">
 
-<sub>**The ship, rebuilt every morning from my repositories.** Every plank is a repo, sized by how much is in it. Bright planks were replaced (pushed to) in the last 30 days, faint ones in the last six months; the rest is old timber. Was it still the same ship?</sub>
+<sub>**The ship, rebuilt every morning from my tech stack.** Every plank is a technology, longer the more of my repositories use it. Bright planks were used in the last 30 days, pale ones in the last six months; the rest is old timber, waiting to be replaced. Was it still the same ship?</sub>
 
 ### Parts replaced, newest first
 
@@ -76,10 +72,7 @@ I'm Arjit. Still replacing parts. Still learning what survives.
 
 ### Contributions
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img src="assets/activity-light.svg" width="640" alt="Contribution graph: daily contributions over the last 31 days">
-</picture>
+<img src="assets/activity.svg" width="640" alt="Contribution graph: daily contributions over the last 31 days">
 
 <div align="center">
 <picture>

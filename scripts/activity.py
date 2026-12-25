@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 activity.py: draws the contribution graph (daily contributions, last 31 days)
-in the profile's own colours, light and dark.
+in mid-tone colours that read on light and dark themes alike.
 
 Replaces github-readme-activity-graph.vercel.app, whose public instance is
 switched off (HTTP 402, DEPLOYMENT_DISABLED). Data comes from GitHub's GraphQL
@@ -9,8 +9,7 @@ API when a token is available (the workflow passes one), otherwise from the
 public github-contributions-api.jogruber.de mirror.
 
 Usage:
-    python scripts/activity.py --user omni-ar --out assets/activity
-    (writes assets/activity-light.svg and assets/activity-dark.svg)
+    python scripts/activity.py --user omni-ar --out assets/activity.svg
 
 Requires: requests
 """
@@ -20,10 +19,9 @@ import os
 
 import requests
 
-THEMES = {
-    "light": {"ink": "#24292F", "mute": "#57606A", "grid": "#D0D7DE", "accent": "#0598BC"},
-    "dark": {"ink": "#E6EDF3", "mute": "#8B949E", "grid": "#30363D", "accent": "#00D9FF"},
-}
+# Mid-tone colours that read on GitHub's light AND dark backgrounds, so one
+# file works whichever theme a visitor's browser reports (no <picture>).
+COLORS = {"ink": "#6E7781", "mute": "#8C959F", "grid": "#8C959F", "accent": "#0598BC"}
 SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 DAYS = 31
@@ -51,8 +49,8 @@ def fetch(user, token):
     return [(d["date"], d["count"]) for d in data["contributions"]], data["total"]["lastYear"]
 
 
-def svg(days, total, theme):
-    c = THEMES[theme]
+def svg(days, total):
+    c = COLORS
     W, H = 640, 230
     L, R, T, B = 40, 10, 58, 190  # plot box
     counts = [n for _, n in days]
@@ -77,13 +75,13 @@ def svg(days, total, theme):
     for k in range(5):  # gridlines at true counts, evenly spaced on the root scale
         v = round(top * (k / 4) ** 2)
         y = ypos(v)
-        out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{W - R}" y2="{y:.1f}" stroke="{c["grid"]}" stroke-width="1" stroke-dasharray="2 4"/>')
+        out.append(f'<line x1="{L}" y1="{y:.1f}" x2="{W - R}" y2="{y:.1f}" stroke="{c["grid"]}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4"/>')
         out.append(f'<text x="{L - 10}" y="{y + 3.5:.1f}" fill="{c["mute"]}" font-family="{MONO}" font-size="10" text-anchor="end">{v}</text>')
     out.append(f'<text x="{W - R}" y="{T - 8}" fill="{c["mute"]}" font-family="{MONO}" font-size="9.5" text-anchor="end">√ scale</text>')
     out.append(f'<polygon points="{area}" fill="{c["accent"]}" fill-opacity="0.16"/>')
     out.append(f'<polyline class="trace" points="{line}" fill="none" stroke="{c["accent"]}" stroke-width="2" stroke-linejoin="round"/>')
     for x, y in pts:
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{c["ink"]}"/>')
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{c["accent"]}"/>')
     for i, (date, _) in enumerate(days):  # x labels weekly, plus the last day
         last = i == len(days) - 1
         if last or (i % 7 == 0 and len(days) - 1 - i >= 4):
@@ -97,17 +95,15 @@ def svg(days, total, theme):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--user", required=True)
-    ap.add_argument("--out", default="assets/activity")
+    ap.add_argument("--out", default="assets/activity.svg")
     ap.add_argument("--token", default=os.environ.get("GITHUB_TOKEN", ""))
     args = ap.parse_args()
     days, total = fetch(args.user, args.token)
     today = dt.date.today().isoformat()
     days = [d for d in days if d[0] <= today][-DAYS:]
-    for theme in THEMES:
-        path = f"{args.out}-{theme}.svg"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(svg(days, total, theme))
-        print(f"wrote {path}")
+    with open(args.out, "w", encoding="utf-8") as f:
+        f.write(svg(days, total))
+    print(f"wrote {args.out}")
 
 
 if __name__ == "__main__":
