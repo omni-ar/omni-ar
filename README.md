@@ -88,7 +88,7 @@ I'm Arjit. Still replacing parts. Still learning what survives.
 
 <div align="center">
 
-<a href="https://arjittripathi.com"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-arjittripathi.com-00D9FF?style=flat-square"></a>
+<a href="https://arjittripathi.com"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-00D9FF?style=flat-square"></a>
 <a href="https://www.linkedin.com/in/arjit-tripathi-213b4a292/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white"></a>
 <a href="mailto:arjittripathi3103@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white"></a>
 <a href="https://github.com/omni-ar"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"></a>
