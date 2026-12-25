@@ -31,7 +31,15 @@ jobs:
         run: python scripts/cards.py --user omni-ar --projects assets/projects.json --out assets
         env:
           GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Rebuild the ship from my repositories
+        run: python scripts/ship.py --user omni-ar --out assets/ship
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
 
+      - name: Redraw the contribution graph
+        run: python scripts/activity.py --user omni-ar --out assets/activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
